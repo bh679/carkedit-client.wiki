@@ -8,4 +8,6 @@ All shipped features in CarkedIt Online, newest first.
 
 | Shipped | Feature | Description |
 |---|---|---|
+| 2026-03-24 | [CSS Color System](CSS-Color-System) | All 25 game colors centralised in `css/colors.css`; no hardcoded values in any other CSS file |
+| 2026-03-24 | [Card Illustrations — LIVE deck](Card-Illustrations) | 68 JPG card images extracted from print PDF, named by `illustrationKey`, gitignored |
 | 2026-03-24 | [Card Illustrations — DIE deck](Card-Illustrations) | 48 JPG card images extracted from print PDF, named by `illustrationKey`, gitignored |
