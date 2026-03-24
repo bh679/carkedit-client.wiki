@@ -1,0 +1,129 @@
+# Screen Architecture
+
+[Home](Home) › Screen Architecture
+
+CarkedIt Online uses a **vanilla JS ES module** pattern — one `#app` container in `index.html`, screens and components rendered as HTML strings by JS modules, swapped in by the router.
+
+---
+
+## File Structure
+
+```
+js/
+  router.js            ← screen manager: showScreen(name, updates)
+  state.js             ← immutable game state: getState / setState
+  screens/
+    menu.js            ← render(state)
+    lobby.js           ← render(state)
+    phase1.js          ← render(state)
+    phase2-3.js        ← render(phase, state)  ← Phases 2 & 3 share this file
+    phase4.js          ← render(state)
+  components/
+    card.js            ← render(cardData)
+    phase-header.js    ← render({ phase, label, currentPlayer })
+    player-list.js     ← render(players, { funeralDirector })
+    gameboard.js       ← render(state, content)
+    hand.js            ← render(cards)
+
+css/
+  base.css             ← resets, CSS custom properties, layout cap, shared utilities
+  screens/
+    menu.css
+    lobby.css
+    phase.css          ← shared across all phase screens
+  components/
+    card.css           ← 5:7 aspect ratio, deck colour accents
+    phase-header.css
+    player-list.css
+    gameboard.css
+    hand.css
+```
+
+---
+
+## Screens
+
+| Screen | File | Key components |
+|---|---|---|
+| Menu | `screens/menu.js` | — |
+| Lobby | `screens/lobby.js` | `gameboard`, `player-list` |
+| Phase 1 — Die | `screens/phase1.js` | `phase-header`, `player-list`, `gameboard`, `hand`, `card` |
+| Phase 2 — Live | `screens/phase2-3.js` | `phase-header`, `player-list`, `gameboard`, `hand`, `card` |
+| Phase 3 — Bye | `screens/phase2-3.js` | `phase-header`, `player-list`, `gameboard`, `hand`, `card` |
+| Phase 4 — Eulogy | `screens/phase4.js` | `phase-header`, `player-list`, `gameboard`, `hand`, `card` |
+
+### Component order within phase screens
+
+```
+1. phase-header   (phase label + current player's turn)
+2. player-list    (player roster, FD badge)
+3. gameboard      (board area containing card draw + hand + actions)
+```
+
+### Phases 2 & 3 — shared layout
+
+`phase2-3.js` exports a single `render(phase, state)` function. The `phase` argument (`'live'` or `'bye'`) controls:
+- The deck type passed to the card component
+- The phase number and label shown in `phase-header`
+- The next screen on the "Next Phase →" button
+
+The layout HTML is identical for both phases.
+
+---
+
+## Router
+
+`js/router.js` is the ES module entry point (`<script type="module">`).
+
+```js
+showScreen(name, updates)
+// name: 'menu' | 'lobby' | 'phase1' | 'phase2' | 'phase3' | 'phase4'
+// updates: optional state patch applied before rendering
+```
+
+`window.game` is exposed for inline `onclick` handlers:
+- `window.game.showScreen(name)`
+- `window.game.addPlayer()`
+- `window.game.drawCard(deck)`
+- `window.game.revealWinner()`
+
+---
+
+## State
+
+`js/state.js` holds a single plain object. All updates return a new object (immutable pattern).
+
+```js
+{
+  screen: 'menu',
+  players: [],            // [{ name }]
+  funeralDirector: null,
+  phase: null,
+  currentCard: null,
+  currentPlayerIndex: 0,
+  hand: [],
+  winner: null,
+}
+```
+
+---
+
+## CSS Custom Properties
+
+Phase accent colours are set via `data-phase` on the screen container, so `phase-header` and other components can use `var(--phase-accent)` without knowing which phase they're in:
+
+```css
+.screen--phase[data-phase="1"] { --phase-accent: var(--color-die); }   /* yellow */
+.screen--phase[data-phase="2"] { --phase-accent: var(--color-live); }  /* green */
+.screen--phase[data-phase="3"] { --phase-accent: var(--color-bye); }   /* blue */
+.screen--phase[data-phase="4"] { --phase-accent: var(--color-bye); }   /* blue */
+```
+
+---
+
+## Adding a New Screen
+
+1. Create `js/screens/<name>.js` — export `render(state)` returning an HTML string
+2. Create `css/screens/<name>.css` — add a `<link>` in `index.html`
+3. Add the screen to the `SCREENS` map in `js/router.js`
+4. Call `window.game.showScreen('<name>')` to navigate to it
