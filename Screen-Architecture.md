@@ -69,6 +69,18 @@ css/
 
 The layout HTML is identical for both phases.
 
+### Phase 2/3 — game sub-states
+
+Designed in Figma ([node 6:281 and family](https://www.figma.com/design/DAwtK5rdpr5AHhv8F3mkGZ)). All sub-states share the same screen layout — only the gameboard content and hand area change.
+
+| `state.subState` | Description | Gameboard content | Hand |
+|---|---|---|---|
+| `spectating` | Player drew The Living Dead card — spectator this round | Prompt card only | Replaced by yellow Living Dead banner |
+| `playing` | Normal turn — choose a card from hand | Prompt card (black) | Full hand visible |
+| `viewing` | Player tapped a card to inspect it | Prompt card behind; large answer card in foreground | Rest of hand dimmed |
+| `submitting` | Waiting for all players to submit | Prompt card + answer card + face-down backs floating in | Dimmed after your submit |
+| `pitching` | Funeral Director reviewing submitted cards one by one | Large white answer card centred; floating face-down backs top-right | Your remaining hand |
+
 ---
 
 ## Router
@@ -118,6 +130,35 @@ Phase accent colours are set via `data-phase` on the screen container, so `phase
 .screen--phase[data-phase="3"] { --phase-accent: var(--color-bye); }   /* blue */
 .screen--phase[data-phase="4"] { --phase-accent: var(--color-bye); }   /* blue */
 ```
+
+---
+
+## Upcoming Components (not yet built)
+
+Identified from Figma design analysis — required before Phase 2/3 sub-states are wired:
+
+| Component | File | Purpose |
+|---|---|---|
+| Living Dead Banner | `js/components/living-dead-banner.js` | Yellow bordered box: "You are The Living Dead this round. Sit back and relax! 🪦" — replaces `hand` when `subState === 'spectating'` |
+| Floating Cards | `js/components/floating-cards.js` | Absolutely positioned, slightly rotated face-down card backs representing other players' submissions during `submitting` and `pitching` sub-states |
+
+### Planned `card.js` variants
+
+| variant | Appearance | Used in |
+|---|---|---|
+| `prompt` | Black background, white text, "PROMPT" label | Gameboard (all phases) |
+| `answer` | White background, large black text | Gameboard (viewing / pitching) |
+| `answer-hand` | White background, small text | Hand tray |
+| `back` | Deck colour (green/yellow/blue), face-down | Gameboard (submitting / pitching) |
+
+### Planned `player-list.js` statuses
+
+| status | Visual |
+|---|---|
+| `neutral` | No border, person icon |
+| `fd` | Yellow border + crown icon (Funeral Director) |
+| `submitted` | Green border + tinted |
+| `active` | Green border (currently being pitched) |
 
 ---
 
