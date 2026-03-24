@@ -5,6 +5,8 @@ Welcome to the CarkedIt Online documentation.
 ## Quick Links
 
 - [Features](Features) — All shipped features
+- [Card Illustrations](Card-Illustrations) — Artwork setup and illustration keys
+- [Screen Architecture](Screen-Architecture) — JS/CSS module structure
 - [Roadmap](Roadmap) — Planned and in-progress work
 
 ## About
@@ -19,4 +21,4 @@ CarkedIt Online — turn-based card game web app. Local multiplayer first, onlin
 <!-- Add entries here as features ship -->
 | Date | Feature | Notes |
 |---|---|---|
-| — | — | — |
+| 2026-03-24 | [Card Illustrations — DIE deck](Card-Illustrations) | 48 JPGs extracted from print PDF, gitignored |
