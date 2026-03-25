@@ -8,6 +8,7 @@ All shipped features in CarkedIt Online, newest first.
 
 | Shipped | Feature | Description |
 |---|---|---|
+| 2026-03-25 | [Dev Dashboard](Dev-Dashboard) | Internal dashboard with contribution graph, multi-repo commits, card tester, color palette, wiki updates, todo board, rate limit display, and localStorage caching |
 | 2026-03-24 | [Card Draw](Card-Draw) | Cards drawn from real shuffled JSON decks; Fisher-Yates shuffle with lazy load and auto-reshuffle on exhaustion |
 | 2026-03-24 | [CSS Color System](CSS-Color-System) | All 25 game colors centralised in `css/colors.css`; no hardcoded values in any other CSS file |
 | 2026-03-24 | [Card Illustrations — LIVE deck](Card-Illustrations) | 68 JPG card images extracted from print PDF, named by `illustrationKey`, gitignored |
