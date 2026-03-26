@@ -8,6 +8,7 @@ All shipped features in CarkedIt Online, newest first.
 
 | Shipped | Feature | Description |
 |---|---|---|
+| 2026-03-26 | [Birthday Picker](Birthday-Picker) | Month/day birthday stored per player; shown on active turn (Phase 1), when Living Dead (Phase 2/3/4), and in Lobby — score shown all other times |
 | 2026-03-26 | [Hand Size Cap](Hand-Size-Cap) | Hand size capped to Math.floor(68 / playerCount); auto-clamps on player add; hint shown in lobby |
 | 2026-03-26 | [Mobile-Friendly Settings Buttons](Mobile-Friendly-Settings-Buttons) | Settings stepper and header icon buttons increased to 44×44px touch targets |
 | 2026-03-26 | [Advanced Settings](Advanced-Settings) | Quick/Normal one-tap mode toggle (1 or 2 rounds); collapsible panel to set Rounds (1–10) and Cards in Hand (1–68); live time estimate and flavour text per round count |
