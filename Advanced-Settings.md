@@ -6,7 +6,16 @@ Collapsible panel in the Lobby that lets the host customise game length and hand
 
 ## How It Works
 
-An **Advanced Settings ▼** button sits below the Player Setup section. Tapping it toggles a panel open/closed.
+A **Quick / Normal** toggle sits above the Advanced Settings button, letting the host set the game length in one tap:
+
+| Mode | Rounds |
+|---|---|
+| Quick | 1 |
+| Normal | 2 (default) |
+
+The active mode is highlighted. Rounds can be further customised via the stepper in Advanced Settings.
+
+An **Advanced Settings ▼** button sits below the mode toggle. Tapping it opens a collapsible panel.
 
 ### Rounds
 
@@ -41,11 +50,12 @@ An **Advanced Settings ▼** button sits below the Player Setup section. Tapping
 | File | Change |
 |---|---|
 | `js/state.js` | Added `gameSettings: { rounds: 2, handSize: 5 }` and `showAdvancedSettings: false` |
-| `js/router.js` | Added `updateSetting(key, value)` and `toggleAdvancedSettings()` to `window.game` |
-| `js/screens/lobby.js` | Advanced Settings toggle button + collapsible stepper panel with time estimate |
+| `js/router.js` | Added `updateSetting(key, value)`, `toggleAdvancedSettings()`, and `setGameMode(mode)` to `window.game` |
+| `js/screens/lobby.js` | Quick/Normal mode toggle + Advanced Settings toggle button + collapsible stepper panel with time estimate |
 | `js/managers/phase23-manager.js` | `HAND_SIZE` constant replaced with `state.gameSettings.handSize`; round completion check uses `state.gameSettings.rounds` |
-| `css/screens/lobby.css` | Stepper row styles (`.lobby__stepper-*`) and panel layout |
+| `css/screens/lobby.css` | Stepper row styles (`.lobby__stepper-*`), panel layout, and mode toggle styles (`.lobby__mode-toggle`, `.lobby__mode-btn`) |
 
-## PR
+## PRs
 
-[#47 feat: advanced settings with rounds and hand size steppers](https://github.com/bh679/carkedit-online/pull/47)
+- [#47 feat: advanced settings with rounds and hand size steppers](https://github.com/bh679/carkedit-online/pull/47)
+- [#48 feat: add Quick/Normal mode toggle in lobby](https://github.com/bh679/carkedit-online/pull/48)
