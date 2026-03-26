@@ -22,6 +22,7 @@ CarkedIt Online — turn-based card game web app. Local multiplayer first, onlin
 <!-- Add entries here as features ship -->
 | Date | Feature | Notes |
 |---|---|---|
+| 2026-03-26 | [Card Grid](Card-Grid) | Reusable card grid component for revealed & judging screens |
 | 2026-03-25 | [Dev Dashboard](Dev-Dashboard) | Internal dashboard with contrib graph, commits, card tester, rate limit display, localStorage cache |
 | 2026-03-24 | [Card Draw](Card-Draw) | Real shuffled cards from JSON decks; lazy load + auto-reshuffle |
 | 2026-03-24 | [CSS Color System](CSS-Color-System) | 25 color tokens in `css/colors.css`; no hardcoded colors allowed elsewhere |

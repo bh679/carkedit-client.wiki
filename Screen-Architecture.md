@@ -20,6 +20,7 @@ js/
     phase4.js          ← render(state)
   components/
     card.js            ← render(cardData)
+    card-grid.js       ← render(entries, { columns })  ← grid of cards with labels
     phase-header.js    ← render({ phase, label, currentPlayer })
     player-list.js     ← render(players, { funeralDirector })
     gameboard.js       ← render(state, content)
@@ -33,6 +34,7 @@ css/
     phase.css          ← shared across all phase screens
   components/
     card.css           ← 5:7 aspect ratio, deck colour accents
+    card-grid.css      ← 2-3 col grid, interactive hover, label
     phase-header.css
     player-list.css
     gameboard.css
