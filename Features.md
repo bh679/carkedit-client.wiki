@@ -9,6 +9,7 @@ All shipped features in CarkedIt Online, newest first.
 | Shipped | Feature | Description |
 |---|---|---|
 | 2026-03-26 | [Active Card Layout](Active-Card-Layout) | Unified gameboard__active-card pattern for all single-card focus states; cards fill width or height whichever first (CSS container queries) |
+| 2026-03-26 | [Player Count Label](Player-Count-Label) | Player list label hidden when all players fit on screen; shows "N Players" only when the row overflows |
 | 2026-03-26 | [Round Winner Card](Round-Winner-Card) | Winning card displayed as active card above the round winner announcement |
 | 2026-03-26 | [Hand Overlay Navigation](Hand-Overlay-Navigation) | ‹ › arrows in the card inspect overlay to browse the hand; selected card protrudes from the fan |
 | 2026-03-26 | [Card Grid](Card-Grid) | Reusable 2-column card grid component — used for revealed and judging screens in Phase 2/3; replaces overlapping scatter layout |
