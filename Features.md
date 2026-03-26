@@ -8,6 +8,7 @@ All shipped features in CarkedIt Online, newest first.
 
 | Shipped | Feature | Description |
 |---|---|---|
+| 2026-03-26 | [Mobile-Friendly Settings Buttons](Mobile-Friendly-Settings-Buttons) | Settings stepper and header icon buttons increased to 44×44px touch targets |
 | 2026-03-26 | [Advanced Settings](Advanced-Settings) | Quick/Normal one-tap mode toggle (1 or 2 rounds); collapsible panel to set Rounds (1–10) and Cards in Hand (1–68); live time estimate and flavour text per round count |
 | 2026-03-26 | [Active Card Layout](Active-Card-Layout) | Unified gameboard__active-card pattern for all single-card focus states; cards fill width or height whichever first (CSS container queries) |
 | 2026-03-26 | [Player Count Label](Player-Count-Label) | Player list label hidden when all players fit on screen; shows "N Players" only when the row overflows |
