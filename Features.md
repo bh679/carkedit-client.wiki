@@ -8,6 +8,7 @@ All shipped features in CarkedIt Online, newest first.
 
 | Shipped | Feature | Description |
 |---|---|---|
+| 2026-03-26 | [Round Winner Card](Round-Winner-Card) | Winning card displayed as active card above the round winner announcement |
 | 2026-03-26 | [Hand Overlay Navigation](Hand-Overlay-Navigation) | ‹ › arrows in the card inspect overlay to browse the hand; selected card protrudes from the fan |
 | 2026-03-26 | [Card Grid](Card-Grid) | Reusable 2-column card grid component — used for revealed and judging screens in Phase 2/3; replaces overlapping scatter layout |
 | 2026-03-25 | [Remove Player](Remove-Player) | Tap a player chip in the Lobby to reveal a red ✕ button; tap ✕ to remove that player |
