@@ -8,6 +8,7 @@ All shipped features in CarkedIt Online, newest first.
 
 | Shipped | Feature | Description |
 |---|---|---|
+| 2026-03-27 | [Menu Version Footer](Menu-Version-Footer) | App version shown faded at the bottom of the main menu; loaded dynamically from `package.json` |
 | 2026-03-27 | [Eulogy Player Count](Advanced-Settings#eulogists-per-round) | Configurable "Eulogists per Round" setting; 2-player games auto-skip picking; target count remembered across player changes |
 | 2026-03-27 | [Play Card Timer](Advanced-Settings#timer) | Timer shown during card selection sub-state; master Timer toggle with Pitch Timer and Play Card Timer sub-toggles |
 | 2026-03-27 | [Living Dead Profile — Reviewed Cards](Living-Dead-Profile-Reviewed-Cards) | Phase 2/3 all-submitted and revealed screens show Living Dead name+dates instead of die card; consistent card grid sizing; centred when <3 cards |
