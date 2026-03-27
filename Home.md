@@ -22,6 +22,7 @@ CarkedIt Online — turn-based card game web app. Local multiplayer first, onlin
 <!-- Add entries here as features ship -->
 | Date | Feature | Notes |
 |---|---|---|
+| 2026-03-27 | [Living Dead Profile — Reviewed Cards](Living-Dead-Profile-Reviewed-Cards) | Phase 2/3 reviewed screens show Living Dead name+dates; consistent flip layout; centred <3 cards |
 | 2026-03-27 | [Hand Footer Buttons](Hand-Footer-Buttons) | All hand-area buttons unified into `.hand__footer` with white background |
 | 2026-03-26 | [Round Winner Card](Round-Winner-Card) | Winning card shown above the winner announcement |
 | 2026-03-26 | [Card Grid](Card-Grid) | Reusable card grid component for revealed & judging screens |

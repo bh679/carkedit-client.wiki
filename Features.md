@@ -8,6 +8,7 @@ All shipped features in CarkedIt Online, newest first.
 
 | Shipped | Feature | Description |
 |---|---|---|
+| 2026-03-27 | [Living Dead Profile — Reviewed Cards](Living-Dead-Profile-Reviewed-Cards) | Phase 2/3 all-submitted and revealed screens show Living Dead name+dates instead of die card; consistent card grid sizing; centred when <3 cards |
 | 2026-03-27 | [Hand Footer Buttons](Hand-Footer-Buttons) | All hand-area action buttons unified into consistent `.hand__footer` subsection with white background |
 | 2026-03-27 | [Scoreboard Name Visibility Fix](Scoreboard-Name-Visibility) | Player names invisible (white-on-white) on phase-complete screen fixed; consistent colour across all scoreboard contexts |
 | 2026-03-26 | [Round Toggles & Wildcard Controls](Advanced-Settings#round-toggles) | LIVE/BYE/EULOGY phases can be toggled On/Off in Advanced Settings (DIE always on); Wildcards in Deck stepper (0–10, default 2); Force Wildcards mode; wildcard dealing fix |
