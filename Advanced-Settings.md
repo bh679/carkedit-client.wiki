@@ -17,6 +17,22 @@ The active mode is highlighted. Rounds can be further customised via the stepper
 
 An **Advanced Settings ▼** button sits below the mode toggle. Tapping it opens a collapsible panel.
 
+### Ultra Quick Mode
+
+When enabled, only half the players take turns as Living Dead per phase instead of all of them.
+
+- **Phase 2 (LIVE):** First half of the player list (indices 0 → ⌈n/2⌉ − 1)
+- **Phase 3 (BYE):** Second half of the player list (indices ⌈n/2⌉ → n − 1)
+- All players still suggest cards every round — only *who* gets to be Living Dead is split
+- Recommended for **8+ players** where a full cycle per phase would be too long
+
+When Ultra Quick Mode is **On**:
+- Quick / Normal mode buttons are greyed out and non-interactive
+- Rounds is locked to **1** and greyed out
+- LIVE and BYE phase toggles are greyed out and non-interactive
+
+Turning Ultra Quick Mode off restores all controls to their previous state.
+
 ### Rounds
 
 - Controls how many times each player is the Living Dead in Phase 2 (LIVE) and Phase 3 (BYE)
@@ -122,9 +138,9 @@ When **Count Up** is enabled the Duration, Show Timer, and Auto-advance rows are
 
 | File | Change |
 |---|---|
-| `js/state.js` | `gameSettings` extended with `rounds`, `handSize`, `showAdvancedSettings`, `enabledPhases: { die, live, bye, eulogy }`, `wildcardCount: 2`, `forceWildcards: false` |
-| `js/router.js` | Added `updateSetting(key, value)`, `toggleAdvancedSettings()`, and `setGameMode(mode)` to `window.game` |
-| `js/screens/lobby.js` | Quick/Normal mode toggle; collapsible stepper panel with time estimate; Pitch Timer with Count Up; Round toggle On/Off buttons per phase (DIE locked); Wildcards in Deck stepper; Force Wildcards toggle; wildcard sub-section hidden when BYE is off |
+| `js/state.js` | `gameSettings` extended with `rounds`, `handSize`, `showAdvancedSettings`, `enabledPhases: { die, live, bye, eulogy }`, `wildcardCount: 2`, `forceWildcards: false`, `ultraQuickMode: false` |
+| `js/router.js` | Added `updateSetting(key, value)`, `toggleAdvancedSettings()`, `setGameMode(mode)`, and `toggleUltraQuickMode()` to `window.game` |
+| `js/screens/lobby.js` | Quick/Normal mode toggle (greyed out when Ultra Quick is on); collapsible stepper panel; Ultra Quick Mode toggle at top of panel; LIVE/BYE/Rounds greyed when Ultra Quick on; Pitch Timer with Count Up; Round toggle On/Off buttons per phase (DIE locked); Wildcards in Deck stepper; Force Wildcards toggle; wildcard sub-section hidden when BYE is off |
 | `js/managers/game-manager.js` | Phase transition logic skips disabled phases using `enabledPhases` flags |
 | `js/managers/phase23-manager.js` | `HAND_SIZE` replaced with `state.gameSettings.handSize`; round completion uses `gameSettings.rounds`; timer count-up mode; wildcards dealt from bye deck use `wildcardCount`; dealt cards appear correctly in player hands |
 | `js/managers/phase4-manager.js` | Reads `forceWildcards` — treats all players as wildcard holders when enabled; `eulogistCount` target used to compute effective count; auto-skips pick screen when no choice |
@@ -159,6 +175,7 @@ A **Default Settings** button at the bottom of the Advanced Settings panel reset
 
 | Setting | Default |
 |---|---|
+| Ultra Quick Mode | Off |
 | Rounds | 2 |
 | Hand Size | 5 |
 | All phases | On |
@@ -185,3 +202,4 @@ The Advanced Settings panel uses a subtle background fill and consistent row hei
 - [#62 fix: consistent expansion UI — add border line to Pitch Timer sub-items](https://github.com/bh679/carkedit-online/pull/62)
 - [#66 feat: add Play Card Timer setting with master Timer toggle](https://github.com/bh679/carkedit-online/pull/66)
 - [#67 feat: configurable eulogy player count with 2-player fix](https://github.com/bh679/carkedit-online/pull/67)
+- [#68 feat: ultra quick mode (half players as living dead per phase)](https://github.com/bh679/carkedit-online/pull/68)
