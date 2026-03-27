@@ -12,7 +12,7 @@ Players can have a birthday (month + day) stored alongside their name. The birth
 ## Interaction
 
 1. **Enter a name** in the player name field
-2. **Select month and day** from the two dropdowns
+2. **Select Birth Month and Birth Day** from the two dropdowns
 3. **Tap Add** — the player is added with their birthday stored
 
 Birthday is optional — players without one always show their score instead.

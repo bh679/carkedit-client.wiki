@@ -45,6 +45,40 @@ An **Advanced Settings ▼** button sits below the mode toggle. Tapping it opens
 - Default: **5** — matches the standard rules
 - Range: **1–68** (full deck size)
 
+### Round Toggles
+
+Each game phase can be enabled or disabled before starting.
+
+| Phase | Default | Behaviour |
+|---|---|---|
+| DIE | Always On | Greyed out — cannot be toggled |
+| LIVE | On | Can be toggled Off to skip Phase 2 |
+| BYE | On | Can be toggled Off to skip Phase 3; also hides the Wildcard sub-section |
+| EULOGY | On | Can be toggled Off to skip Phase 4 |
+
+Toggles use the same **On / Off** button style as the Pitch Timer toggle. When a phase is disabled, the game manager skips it during phase transitions (e.g. disabling LIVE jumps Phase 1 directly to Phase 3).
+
+Disabling BYE hides the Wildcard sub-section (Wildcards in Deck and Force Wildcards) since wildcards are drawn from the bye deck.
+
+### Wildcards in Deck
+
+Controls how many wildcard cards are shuffled into the bye deck at the start of Phase 3.
+
+- Default: **2**
+- Range: **0–10**
+- Greyed out and non-interactive when **Force Wildcards** is On
+
+### Force Wildcards
+
+When enabled, no wildcards are placed in the bye deck (deck count is treated as 0), but all players are considered to hold one wildcard entering Phase 4 (EULOGY). Off by default.
+
+| State | Wildcards in deck | Players with wildcard in Phase 4 |
+|---|---|---|
+| Off | Set by stepper (default 2) | Only players who drew one |
+| On | 0 | All players |
+
+When Force Wildcards is On, the Wildcards in Deck stepper is visually dimmed and non-interactive.
+
 ### Pitch Timer
 
 Appears when **Pitch Timer** is set to **On**.
@@ -62,11 +96,14 @@ When **Count Up** is enabled the Duration, Show Timer, and Auto-advance rows are
 
 | File | Change |
 |---|---|
-| `js/state.js` | Added `gameSettings: { rounds: 2, handSize: 5 }` and `showAdvancedSettings: false` |
+| `js/state.js` | `gameSettings` extended with `rounds`, `handSize`, `showAdvancedSettings`, `enabledPhases: { die, live, bye, eulogy }`, `wildcardCount: 2`, `forceWildcards: false` |
 | `js/router.js` | Added `updateSetting(key, value)`, `toggleAdvancedSettings()`, and `setGameMode(mode)` to `window.game` |
-| `js/screens/lobby.js` | Quick/Normal mode toggle + Advanced Settings toggle button + collapsible stepper panel with time estimate; Count Up toggle with conditional disabled state for sub-rows |
-| `js/managers/phase23-manager.js` | `HAND_SIZE` constant replaced with `state.gameSettings.handSize`; round completion check uses `state.gameSettings.rounds`; timer increments in count-up mode, resets to 0 between pitchers |
-| `js/screens/phase2-3.js` | `<30s` warning class skipped in count-up mode |
+| `js/screens/lobby.js` | Quick/Normal mode toggle; collapsible stepper panel with time estimate; Pitch Timer with Count Up; Round toggle On/Off buttons per phase (DIE locked); Wildcards in Deck stepper; Force Wildcards toggle; wildcard sub-section hidden when BYE is off |
+| `js/managers/game-manager.js` | Phase transition logic skips disabled phases using `enabledPhases` flags |
+| `js/managers/phase23-manager.js` | `HAND_SIZE` replaced with `state.gameSettings.handSize`; round completion uses `gameSettings.rounds`; timer count-up mode; wildcards dealt from bye deck use `wildcardCount`; dealt cards appear correctly in player hands |
+| `js/managers/phase4-manager.js` | Reads `forceWildcards` — treats all players as wildcard holders when enabled |
+| `js/screens/phase1.js` | Respects `enabledPhases.live` / `enabledPhases.bye` when determining next phase |
+| `js/screens/phase2-3.js` | `<30s` warning class skipped in count-up mode; respects `enabledPhases` |
 | `css/screens/lobby.css` | Stepper row styles (`.lobby__stepper-*`), panel layout, mode toggle styles; `.lobby__stepper-row--disabled` (opacity 0.4, pointer-events none) |
 
 ## PRs
@@ -75,3 +112,44 @@ When **Count Up** is enabled the Duration, Show Timer, and Auto-advance rows are
 - [#48 feat: add Quick/Normal mode toggle in lobby](https://github.com/bh679/carkedit-online/pull/48)
 - [#50 feat: add timer advanced settings (on/off, duration, visibility, auto-advance)](https://github.com/bh679/carkedit-online/pull/50)
 - [#53 feat: add count-up mode to pitch timer](https://github.com/bh679/carkedit-online/pull/53)
+- [#49 feat: advanced settings — round toggles and wildcard controls](https://github.com/bh679/carkedit-online/pull/49)
+
+---
+
+### Hand Redraws
+
+Controls how often a player can redraw their hand.
+
+| Option | Description |
+|---|---|
+| Off | No redraws allowed |
+| Once / Phase | One redraw per phase (default) |
+| Once / Round | One redraw per round |
+| Unlimited | Unlimited redraws |
+
+### Default Settings
+
+A **Default Settings** button at the bottom of the Advanced Settings panel resets all game settings to their out-of-the-box values in one tap.
+
+| Setting | Default |
+|---|---|
+| Rounds | 2 |
+| Hand Size | 5 |
+| All phases | On |
+| Force Wildcards | Off |
+| Wildcards in Deck | 2 |
+| Hand Redraws | Once / Phase |
+| Pitch Timer | Off |
+
+## Lobby UI — Player Setup & Game Settings
+
+The Advanced Settings panel sits within a **Game Settings** section that is visually separated from the **Add Player** section by a horizontal divider. This makes the two concerns — who's playing versus how you're playing — immediately distinct.
+
+- **Add Player** — name input, Birth Month / Birth Day dropdowns, Add button
+- **Game Settings** — Quick / Normal toggle, Advanced Settings panel
+
+The Advanced Settings panel uses a subtle background fill and consistent row heights (min 52 px, buttons min 48 px) for comfortable mobile use. Section labels (e.g. **PHASES**) use uppercase tracked text. The **Wildcard** sub-settings are indented with a left-border accent.
+
+## PRs
+
+- [#58 feat: lobby UI improvements — player/settings separation, mobile-friendly advanced settings](https://github.com/bh679/carkedit-online/pull/58)
