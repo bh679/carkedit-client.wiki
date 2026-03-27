@@ -148,8 +148,9 @@ The Advanced Settings panel sits within a **Game Settings** section that is visu
 - **Add Player** — name input, Birth Month / Birth Day dropdowns, Add button
 - **Game Settings** — Quick / Normal toggle, Advanced Settings panel
 
-The Advanced Settings panel uses a subtle background fill and consistent row heights (min 52 px, buttons min 48 px) for comfortable mobile use. Section labels (e.g. **PHASES**) use uppercase tracked text. The **Wildcard** sub-settings are indented with a left-border accent.
+The Advanced Settings panel uses a subtle background fill and consistent row heights (min 52 px, buttons min 48 px) for comfortable mobile use. Section labels (e.g. **PHASES**) use uppercase tracked text. The **Wildcard** and **Pitch Timer** sub-settings are indented with a left-border accent (`lobby__advanced-subsection`), giving a consistent visual treatment across all expandable sections.
 
 ## PRs
 
 - [#58 feat: lobby UI improvements — player/settings separation, mobile-friendly advanced settings](https://github.com/bh679/carkedit-online/pull/58)
+- [#62 fix: consistent expansion UI — add border line to Pitch Timer sub-items](https://github.com/bh679/carkedit-online/pull/62)
