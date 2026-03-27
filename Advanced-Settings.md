@@ -68,6 +68,21 @@ Controls how many wildcard cards are shuffled into the bye deck at the start of 
 - Range: **0–10**
 - Greyed out and non-interactive when **Force Wildcards** is On
 
+### Eulogists per Round
+
+Controls how many players the wildcard holder picks to give their eulogy in Phase 4.
+
+- Default: **2**
+- Range: **1–10** (target value; effective value is capped at `players.length - 1`)
+- The stepper displays the **effective** count (target clamped to available players)
+- The **+** button is disabled when effective count equals `players.length - 1`
+
+**Target memory:** The stored target persists through player additions and removals. If you set 3 eulogists but drop to 2 players (cap = 1), the display shows 1 — but when you add players back the count restores to 3 automatically.
+
+**Auto-skip:** When the number of other players equals the required count (no real choice to make), the pick screen is skipped entirely and all eligible players are auto-selected.
+
+**Points screen:** The runner-up row is hidden when only 1 eulogist was picked.
+
 ### Force Wildcards
 
 When enabled, no wildcards are placed in the bye deck (deck count is treated as 0), but all players are considered to hold one wildcard entering Phase 4 (EULOGY). Off by default.
@@ -112,7 +127,7 @@ When **Count Up** is enabled the Duration, Show Timer, and Auto-advance rows are
 | `js/screens/lobby.js` | Quick/Normal mode toggle; collapsible stepper panel with time estimate; Pitch Timer with Count Up; Round toggle On/Off buttons per phase (DIE locked); Wildcards in Deck stepper; Force Wildcards toggle; wildcard sub-section hidden when BYE is off |
 | `js/managers/game-manager.js` | Phase transition logic skips disabled phases using `enabledPhases` flags |
 | `js/managers/phase23-manager.js` | `HAND_SIZE` replaced with `state.gameSettings.handSize`; round completion uses `gameSettings.rounds`; timer count-up mode; wildcards dealt from bye deck use `wildcardCount`; dealt cards appear correctly in player hands |
-| `js/managers/phase4-manager.js` | Reads `forceWildcards` — treats all players as wildcard holders when enabled |
+| `js/managers/phase4-manager.js` | Reads `forceWildcards` — treats all players as wildcard holders when enabled; `eulogistCount` target used to compute effective count; auto-skips pick screen when no choice |
 | `js/screens/phase1.js` | Respects `enabledPhases.live` / `enabledPhases.bye` when determining next phase |
 | `js/screens/phase2-3.js` | `<30s` warning class skipped in count-up mode; respects `enabledPhases` |
 | `css/screens/lobby.css` | Stepper row styles (`.lobby__stepper-*`), panel layout, mode toggle styles; `.lobby__stepper-row--disabled` (opacity 0.4, pointer-events none) |
@@ -149,6 +164,7 @@ A **Default Settings** button at the bottom of the Advanced Settings panel reset
 | All phases | On |
 | Force Wildcards | Off |
 | Wildcards in Deck | 2 |
+| Eulogists per Round | 2 |
 | Hand Redraws | Once / Phase |
 | Timer | Off |
 | Pitch Timer | On (when Timer is On) |
@@ -168,3 +184,4 @@ The Advanced Settings panel uses a subtle background fill and consistent row hei
 - [#58 feat: lobby UI improvements — player/settings separation, mobile-friendly advanced settings](https://github.com/bh679/carkedit-online/pull/58)
 - [#62 fix: consistent expansion UI — add border line to Pitch Timer sub-items](https://github.com/bh679/carkedit-online/pull/62)
 - [#66 feat: add Play Card Timer setting with master Timer toggle](https://github.com/bh679/carkedit-online/pull/66)
+- [#67 feat: configurable eulogy player count with 2-player fix](https://github.com/bh679/carkedit-online/pull/67)
