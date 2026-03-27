@@ -22,6 +22,7 @@ CarkedIt Online — turn-based card game web app. Local multiplayer first, onlin
 <!-- Add entries here as features ship -->
 | Date | Feature | Notes |
 |---|---|---|
+| 2026-03-27 | [Hand Footer Buttons](Hand-Footer-Buttons) | All hand-area buttons unified into `.hand__footer` with white background |
 | 2026-03-26 | [Round Winner Card](Round-Winner-Card) | Winning card shown above the winner announcement |
 | 2026-03-26 | [Card Grid](Card-Grid) | Reusable card grid component for revealed & judging screens |
 | 2026-03-25 | [Dev Dashboard](Dev-Dashboard) | Internal dashboard with contrib graph, commits, card tester, rate limit display, localStorage cache |
