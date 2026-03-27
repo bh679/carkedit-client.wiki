@@ -9,6 +9,8 @@ All shipped features in CarkedIt Online, newest first.
 | Shipped | Feature | Description |
 |---|---|---|
 | 2026-03-27 | [Hand Footer Buttons](Hand-Footer-Buttons) | All hand-area action buttons unified into consistent `.hand__footer` subsection with white background |
+| 2026-03-27 | [Scoreboard Name Visibility Fix](Scoreboard-Name-Visibility) | Player names invisible (white-on-white) on phase-complete screen fixed; consistent colour across all scoreboard contexts |
+| 2026-03-26 | [Round Toggles & Wildcard Controls](Advanced-Settings#round-toggles) | LIVE/BYE/EULOGY phases can be toggled On/Off in Advanced Settings (DIE always on); Wildcards in Deck stepper (0–10, default 2); Force Wildcards mode; wildcard dealing fix |
 | 2026-03-26 | [Birthday Picker](Birthday-Picker) | Month/day birthday stored per player; shown on active turn (Phase 1), when Living Dead (Phase 2/3/4), and in Lobby — score shown all other times |
 | 2026-03-26 | [Hand Size Cap](Hand-Size-Cap) | Hand size capped to Math.floor(68 / playerCount); auto-clamps on player add; hint shown in lobby |
 | 2026-03-26 | [Mobile-Friendly Settings Buttons](Mobile-Friendly-Settings-Buttons) | Settings stepper and header icon buttons increased to 44×44px touch targets |
