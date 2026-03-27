@@ -8,6 +8,7 @@ All shipped features in CarkedIt Online, newest first.
 
 | Shipped | Feature | Description |
 |---|---|---|
+| 2026-03-27 | [Playable Wildcards](Advanced-Settings#playable-wildcards) | Setting to allow/block wildcards being pitched in Phase 3; wildcard ownership transfers to the Living Dead when they pick one |
 | 2026-03-27 | [Shared Components Refactor](Shared-Components-Refactor) | Extracted shuffle utility, phase layout wrapper, pass-phone component, lobby stepper/toggle helpers, unified card overlay, and phase 2/3 init state |
 | 2026-03-27 | [Menu Version Footer](Menu-Version-Footer) | App version shown faded at the bottom of the main menu; loaded dynamically from `package.json` |
 | 2026-03-27 | [Eulogy Player Count](Advanced-Settings#eulogists-per-round) | Configurable "Eulogists per Round" setting; 2-player games auto-skip picking; target count remembered across player changes |

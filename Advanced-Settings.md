@@ -110,6 +110,17 @@ When enabled, no wildcards are placed in the bye deck (deck count is treated as 
 
 When Force Wildcards is On, the Wildcards in Deck stepper is visually dimmed and non-interactive.
 
+### Playable Wildcards
+
+Controls whether players can pitch a Wildcard Eulogy card during Phase 3 (BYE).
+
+| State | Effect |
+|---|---|
+| On (default) | Wildcards can be submitted as a pitched card; if the Living Dead picks one, ownership transfers to them for Phase 4 |
+| Off | Wildcards are protected — they cannot be submitted in Phase 3 and are always held for Phase 4 |
+
+**Ownership transfer:** When Playable Wildcards is On and the Living Dead selects a wildcard as the winning card, the wildcard is removed from the pitcher's Phase 4 pool and added to the Living Dead's pool. The Living Dead will then host an Eulogy round in Phase 4 instead of the original card holder.
+
 ### Timer
 
 A master **Timer** On/Off toggle gates all timer sub-settings. When Off, no timers run during the game.
@@ -138,7 +149,7 @@ When **Count Up** is enabled the Duration, Show Timer, and Auto-advance rows are
 
 | File | Change |
 |---|---|
-| `js/state.js` | `gameSettings` extended with `rounds`, `handSize`, `showAdvancedSettings`, `enabledPhases: { die, live, bye, eulogy }`, `wildcardCount: 2`, `forceWildcards: false`, `ultraQuickMode: false` |
+| `js/state.js` | `gameSettings` extended with `rounds`, `handSize`, `showAdvancedSettings`, `enabledPhases: { die, live, bye, eulogy }`, `wildcardCount: 2`, `forceWildcards: false`, `playableWildcards: true`, `ultraQuickMode: false` |
 | `js/router.js` | Added `updateSetting(key, value)`, `toggleAdvancedSettings()`, `setGameMode(mode)`, and `toggleUltraQuickMode()` to `window.game` |
 | `js/screens/lobby.js` | Quick/Normal mode toggle (greyed out when Ultra Quick is on); collapsible stepper panel; Ultra Quick Mode toggle at top of panel; LIVE/BYE/Rounds greyed when Ultra Quick on; Pitch Timer with Count Up; Round toggle On/Off buttons per phase (DIE locked); Wildcards in Deck stepper; Force Wildcards toggle; wildcard sub-section hidden when BYE is off |
 | `js/managers/game-manager.js` | Phase transition logic skips disabled phases using `enabledPhases` flags |
@@ -182,6 +193,7 @@ A **Default Settings** button at the bottom of the Advanced Settings panel reset
 | Force Wildcards | Off |
 | Wildcards in Deck | 2 |
 | Eulogists per Round | 2 |
+| Playable Wildcards | On |
 | Hand Redraws | Once / Phase |
 | Timer | Off |
 | Pitch Timer | On (when Timer is On) |
@@ -203,3 +215,4 @@ The Advanced Settings panel uses a subtle background fill and consistent row hei
 - [#66 feat: add Play Card Timer setting with master Timer toggle](https://github.com/bh679/carkedit-online/pull/66)
 - [#67 feat: configurable eulogy player count with 2-player fix](https://github.com/bh679/carkedit-online/pull/67)
 - [#68 feat: ultra quick mode (half players as living dead per phase)](https://github.com/bh679/carkedit-online/pull/68)
+- [#79 feat: playable wildcards setting + wildcard ownership transfer on pick](https://github.com/bh679/carkedit-online/pull/79)
