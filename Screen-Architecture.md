@@ -18,13 +18,18 @@ js/
     phase1.js          ← render(state)
     phase2-3.js        ← render(phase, state)  ← Phases 2 & 3 share this file
     phase4.js          ← render(state)
+  utils/
+    shuffle.js         ← shuffle(arr)  ← Fisher-Yates, returns new array
+    turn-order.js      ← computeDodTurnOrder(players)
   components/
     card.js            ← render(cardData)
     card-grid.js       ← render(entries, { columns })  ← grid of cards with labels
     phase-header.js    ← render({ phase, label, currentPlayer })
+    phase-layout.js    ← render({ phase, label, players, playerListOptions, children })
     player-list.js     ← render(players, { funeralDirector })
     gameboard.js       ← render(state, content)
-    hand.js            ← render(cards)
+    hand.js            ← render(cards), renderInspectOverlay({ ... })
+    pass-phone.js      ← render({ playerName, onReady, subtitle })
 
 css/
   base.css             ← resets, CSS custom properties, layout cap, shared utilities
