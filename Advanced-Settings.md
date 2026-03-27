@@ -79,18 +79,29 @@ When enabled, no wildcards are placed in the bye deck (deck count is treated as 
 
 When Force Wildcards is On, the Wildcards in Deck stepper is visually dimmed and non-interactive.
 
-### Pitch Timer
+### Timer
 
-Appears when **Pitch Timer** is set to **On**.
+A master **Timer** On/Off toggle gates all timer sub-settings. When Off, no timers run during the game.
+
+When Timer is **On**, two sub-timers can be individually enabled:
+
+| Sub-timer | Default | Description |
+|---|---|---|
+| Pitch Timer | On | Countdown shown during the pitching sub-state (each player pitching their card) |
+| Play Card Timer | On | Countdown shown during the card-selection sub-state (each player picking which card to play) |
+
+Both sub-timers share the same timer settings:
 
 | Setting | Default | Description |
 |---|---|---|
 | Count Up | Off | Timer counts up from 0:00 instead of counting down |
 | Duration | 2 min | Countdown length (30s – 60 min); greyed out when Count Up is On |
-| Show Timer | On | Display the timer on screen during pitching; locked On when Count Up is On |
-| Auto-advance | On | Automatically move to the next pitcher when time expires; locked Off when Count Up is On |
+| Show Timer | On | Display the timer on screen; locked On when Count Up is On |
+| Auto-advance | On | Automatically advance when time expires; locked Off when Count Up is On |
 
-When **Count Up** is enabled the Duration, Show Timer, and Auto-advance rows are visually dimmed and non-interactive. The timer starts at `0:00` and increments each second; the host advances manually via **Done Pitching**.
+**Play Card Timer auto-advance** submits the currently selected card when time expires, or the first card in hand if none is selected.
+
+When **Count Up** is enabled the Duration, Show Timer, and Auto-advance rows are visually dimmed and non-interactive. The timer starts at `0:00` and increments each second; the host advances manually.
 
 ## Implementation
 
@@ -139,7 +150,9 @@ A **Default Settings** button at the bottom of the Advanced Settings panel reset
 | Force Wildcards | Off |
 | Wildcards in Deck | 2 |
 | Hand Redraws | Once / Phase |
-| Pitch Timer | Off |
+| Timer | Off |
+| Pitch Timer | On (when Timer is On) |
+| Play Card Timer | On (when Timer is On) |
 
 ## Lobby UI — Player Setup & Game Settings
 
@@ -154,3 +167,4 @@ The Advanced Settings panel uses a subtle background fill and consistent row hei
 
 - [#58 feat: lobby UI improvements — player/settings separation, mobile-friendly advanced settings](https://github.com/bh679/carkedit-online/pull/58)
 - [#62 fix: consistent expansion UI — add border line to Pitch Timer sub-items](https://github.com/bh679/carkedit-online/pull/62)
+- [#66 feat: add Play Card Timer setting with master Timer toggle](https://github.com/bh679/carkedit-online/pull/66)
