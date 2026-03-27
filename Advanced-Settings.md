@@ -6,14 +6,16 @@ Collapsible panel in the Lobby that lets the host customise game length and hand
 
 ## How It Works
 
-A **Quick / Normal** toggle sits above the Advanced Settings button, letting the host set the game length in one tap:
+A **Game Modes** section sits above the Advanced Settings button, letting the host pick a preset in one tap:
 
-| Mode | Rounds |
-|---|---|
-| Quick | 1 |
-| Normal | 2 (default) |
+| Mode | Threshold | Rounds | Ultra Quick | Optional Card Play |
+|---|---|---|---|---|
+| Quick | any | 1 | Off | Off |
+| Normal | any | 2 (default) | Off | Off |
+| Big Group | 7+ players | 1 | Off | On |
+| Huge Group | 10+ players | 1 | On | On |
 
-The active mode is highlighted. Rounds can be further customised via the stepper in Advanced Settings.
+The active mode is highlighted. **Big Group** and **Huge Group** buttons are hidden until enough players have joined — they appear automatically once the threshold is reached. Rounds can be further customised via the stepper in Advanced Settings.
 
 An **Advanced Settings ▼** button sits below the mode toggle. Tapping it opens a collapsible panel.
 
@@ -149,11 +151,11 @@ When **Count Up** is enabled the Duration, Show Timer, and Auto-advance rows are
 
 | File | Change |
 |---|---|
-| `js/state.js` | `gameSettings` extended with `rounds`, `handSize`, `showAdvancedSettings`, `enabledPhases: { die, live, bye, eulogy }`, `wildcardCount: 2`, `forceWildcards: false`, `playableWildcards: true`, `ultraQuickMode: false` |
-| `js/router.js` | Added `updateSetting(key, value)`, `toggleAdvancedSettings()`, `setGameMode(mode)`, and `toggleUltraQuickMode()` to `window.game` |
-| `js/screens/lobby.js` | Quick/Normal mode toggle (greyed out when Ultra Quick is on); collapsible stepper panel; Ultra Quick Mode toggle at top of panel; LIVE/BYE/Rounds greyed when Ultra Quick on; Pitch Timer with Count Up; Round toggle On/Off buttons per phase (DIE locked); Wildcards in Deck stepper; Force Wildcards toggle; wildcard sub-section hidden when BYE is off |
+| `js/state.js` | `gameSettings` extended with `rounds`, `handSize`, `showAdvancedSettings`, `enabledPhases: { die, live, bye, eulogy }`, `wildcardCount: 2`, `forceWildcards: false`, `playableWildcards: true`, `ultraQuickMode: false`, `optionalCardPlay: false`; root state extended with `forcedPlayerNames: []` |
+| `js/router.js` | Added `updateSetting(key, value)`, `toggleAdvancedSettings()`, `setGameMode(mode)` (now supports `big-group` and `huge-group` presets), `toggleUltraQuickMode()`, and `passCard` to `window.game` |
+| `js/screens/lobby.js` | Game Modes section (renamed from "Game Settings"); Quick/Normal/Big Group/Huge Group mode buttons (Big Group visible at 7+, Huge Group at 10+); Optional Card Play toggle in Advanced Settings (disabled for ≤3 players) |
 | `js/managers/game-manager.js` | Phase transition logic skips disabled phases using `enabledPhases` flags |
-| `js/managers/phase23-manager.js` | `HAND_SIZE` replaced with `state.gameSettings.handSize`; round completion uses `gameSettings.rounds`; timer count-up mode; wildcards dealt from bye deck use `wildcardCount`; dealt cards appear correctly in player hands |
+| `js/managers/phase23-manager.js` | `HAND_SIZE` replaced with `state.gameSettings.handSize`; round completion uses `gameSettings.rounds`; timer count-up mode; wildcards dealt from bye deck use `wildcardCount`; dealt cards appear correctly in player hands; `passCard()` added with forced-play fallback logic |
 | `js/managers/phase4-manager.js` | Reads `forceWildcards` — treats all players as wildcard holders when enabled; `eulogistCount` target used to compute effective count; auto-skips pick screen when no choice |
 | `js/screens/phase1.js` | Respects `enabledPhases.live` / `enabledPhases.bye` when determining next phase |
 | `js/screens/phase2-3.js` | `<30s` warning class skipped in count-up mode; respects `enabledPhases` |
@@ -166,6 +168,24 @@ When **Count Up** is enabled the Duration, Show Timer, and Auto-advance rows are
 - [#50 feat: add timer advanced settings (on/off, duration, visibility, auto-advance)](https://github.com/bh679/carkedit-online/pull/50)
 - [#53 feat: add count-up mode to pitch timer](https://github.com/bh679/carkedit-online/pull/53)
 - [#49 feat: advanced settings — round toggles and wildcard controls](https://github.com/bh679/carkedit-online/pull/49)
+
+---
+
+### Optional Card Play
+
+Controls whether players can **pass** instead of submitting a card during Phase 2 and Phase 3.
+
+| State | Effect |
+|---|---|
+| Off (default) | All players must play a card each round |
+| On | Each player may tap **Pass** to skip playing a card |
+
+- Disabled (greyed out) when there are **3 or fewer players** — not enough players to make passing viable
+- The Pass button is hidden in the selecting screen when `optionalCardPlay` is Off, or when the player is in a **forced play** round
+
+**Forced play fallback:** If every player passes in a round (zero cards submitted), the game automatically forces the **first 2 players** (non-dead, in order) back to the selecting screen — this time without the Pass button. This guarantees at least one card is always submitted.
+
+**Button layout:** Pass and Redraw Hand buttons appear side-by-side in the same row at the bottom of the hand area.
 
 ---
 
@@ -201,10 +221,10 @@ A **Default Settings** button at the bottom of the Advanced Settings panel reset
 
 ## Lobby UI — Player Setup & Game Settings
 
-The Advanced Settings panel sits within a **Game Settings** section that is visually separated from the **Add Player** section by a horizontal divider. This makes the two concerns — who's playing versus how you're playing — immediately distinct.
+The Advanced Settings panel sits within a **Game Modes** section that is visually separated from the **Add Player** section by a horizontal divider. This makes the two concerns — who's playing versus how you're playing — immediately distinct.
 
 - **Add Player** — name input, Birth Month / Birth Day dropdowns, Add button
-- **Game Settings** — Quick / Normal toggle, Advanced Settings panel
+- **Game Modes** — Quick / Normal / Big Group / Huge Group mode buttons, Advanced Settings panel
 
 The Advanced Settings panel uses a subtle background fill and consistent row heights (min 52 px, buttons min 48 px) for comfortable mobile use. Section labels (e.g. **PHASES**) use uppercase tracked text. The **Wildcard** and **Pitch Timer** sub-settings are indented with a left-border accent (`lobby__advanced-subsection`), giving a consistent visual treatment across all expandable sections.
 
@@ -216,3 +236,4 @@ The Advanced Settings panel uses a subtle background fill and consistent row hei
 - [#67 feat: configurable eulogy player count with 2-player fix](https://github.com/bh679/carkedit-online/pull/67)
 - [#68 feat: ultra quick mode (half players as living dead per phase)](https://github.com/bh679/carkedit-online/pull/68)
 - [#79 feat: playable wildcards setting + wildcard ownership transfer on pick](https://github.com/bh679/carkedit-online/pull/79)
+- [#82 feat: optional card play, Big Group & Huge Group modes](https://github.com/bh679/carkedit-online/pull/82)
